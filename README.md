@@ -1,8 +1,9 @@
 # React + TypeScript + Vite
-## El repositorio original
-Se me molesto mi archivos o la carpeta completa y tuve que rehacer todos de nuevo.
-link:https://github.com/oscarenriquemendozalopez/explorer-react
-
+# El repositorio original
+Se me molesto mi carpeta completa y tuve que rehacer todos de nuevo.
+```bash
+[:https://github.com/oscarenriquemendozalopez/explorer-react](https://github.com/oscarenriquemendozalopez/explorer-react)
+```
 # Explorer React
 Aplicación web desarrollada con React.
 
