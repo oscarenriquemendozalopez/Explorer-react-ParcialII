@@ -10,7 +10,7 @@ Aplicación web desarrollada con React.
 ## Requisitos
 
 - Node.js
-- npm
+- pnpm
 
 ## Descargar de archivo
 ```bash
