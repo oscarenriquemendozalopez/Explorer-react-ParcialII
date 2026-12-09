@@ -1,6 +1,7 @@
 # React + TypeScript + Vite
 # El repositorio original
-Se me molesto mi carpeta completa y tuve que rehacer todos de nuevo.
+Se me molesto mi carpeta completa y tuve que rehacer todos de nuevo
+dejo el link de el antiguo repositorio.
 [:https://github.com/oscarenriquemendozalopez/explorer-react](https://github.com/oscarenriquemendozalopez/explorer-react)
 
 # Explorer React
