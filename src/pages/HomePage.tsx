@@ -1,22 +1,32 @@
-// HomePage.tsx — exploración de países y navegación al detalle.
+import { useCallback } from "react";
 import type { ChangeEvent, JSX } from "react";
 
 import { useNavigate } from "react-router-dom";
 import type { NavigateFunction } from "react-router-dom";
-
 import { useCountries } from "../hooks/useCountries";
-import { useSearch } from "../hooks/useSearch";
 
+import { useSearch } from "../hooks/useSearch";
 import { SiteHeader } from "../components/organisms/SiteHeader";
 import { Header } from "../components/organisms/Header";
-import { CountryGrid } from "../components/organisms/CountryGrid";
 
+import { CountryGrid } from "../components/organisms/CountryGrid";
 import { SiteFooter } from "../components/organisms/SiteFooter";
 import { LoadingState, EmptyState, ErrorState, } from "../components/organisms/CountryStates";
+
 import type { Country } from "../types/country";
 
 export default function HomePage(): JSX.Element {
     const navigate: NavigateFunction = useNavigate();
+
+    const handleSelect = useCallback((code: string): void => {
+        const normalizedCode: string = code.trim().toUpperCase();
+
+        if (!normalizedCode) {
+            return;
+        }
+
+        navigate(`/country/${encodeURIComponent(normalizedCode)}`);
+    }, [navigate]);
 
     const { state, retry } = useCountries();
 
@@ -48,16 +58,6 @@ export default function HomePage(): JSX.Element {
         retry();
     }
 
-    function handleSelect(code: string): void {
-        const normalizedCode: string = code.trim().toUpperCase();
-
-        if (!normalizedCode) {
-            return;
-        }
-
-        navigate(`/country/${encodeURIComponent(normalizedCode)}`);
-    }
-
     let content: JSX.Element;
 
     if (state.status === "loading") {
@@ -76,12 +76,9 @@ export default function HomePage(): JSX.Element {
                 onSelect={handleSelect}
             />
         ) : (
-            <EmptyState
-                query={debouncedQuery}
-            />
+            <EmptyState query={debouncedQuery} />
         );
     }
-
 
     return (
         <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900">
@@ -99,12 +96,10 @@ export default function HomePage(): JSX.Element {
 
                 <section
                     aria-label="Filtros de países"
-                    className="mb-12 flex flex-col gap-3 md:mb-16 md:flex-row md:items-center md:gap-4">
+                    className="mb-12 flex flex-col gap-3 md:mb-16 md:flex-row md:items-center md:gap-4"
+                >
                     <div className="relative flex-1">
-                        <label
-                            htmlFor="country-search"
-                            className="sr-only"
-                        >
+                        <label htmlFor="country-search" className="sr-only">
                             Buscar un país
                         </label>
 
@@ -144,12 +139,8 @@ export default function HomePage(): JSX.Element {
                         />
                     </div>
 
-
-
                     <div className="relative w-full md:w-54 md:shrink-0">
-                        <label
-                            htmlFor="region-filter"
-                            className="sr-only">
+                        <label htmlFor="region-filter" className="sr-only">
                             Filtrar por región
                         </label>
 
@@ -158,8 +149,10 @@ export default function HomePage(): JSX.Element {
                             name="region-filter"
                             value={region}
                             onChange={handleRegionChange}
-                            className="h-12 w-full appearance-none rounded-full border border-teal-500 bg-neutral-0 py-2 pl-5 pr-12 text-base font-medium text-neutral-900 transition-colors duration-200 hover:border-blue-500 focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 md:w-54 md:shrink-0"
-                        >
+                            className="h-12 w-full appearance-none rounded-full border border-purple-500 bg-neutral-0 py-2 pl-5 pr-12 text-base font-medium
+                             text-neutral-900 transition-colors duration-200 hover:border-blue-500 focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-2
+                              focus-visible:ring-purple-500 focus-visible:ring-offset-2 md:w-54 md:shrink-0"
+                              >
                             <option value="">Todas las regiones</option>
                             <option value="Africa">África</option>
                             <option value="Americas">América</option>
@@ -167,6 +160,7 @@ export default function HomePage(): JSX.Element {
                             <option value="Europe">Europa</option>
                             <option value="Oceania">Oceanía</option>
                         </select>
+
                         <span
                             className="pointer-events-none absolute right-5 top-1/2 size-2.5 -translate-y-2/3 rotate-45 border-b-2 border-r-2 border-neutral-900"
                             aria-hidden="true"
@@ -174,7 +168,6 @@ export default function HomePage(): JSX.Element {
                     </div>
                 </section>
 
-                {/* Destino del enlace Explorar países. */}
                 <section id="paises" aria-labelledby="countries-title">
                     <h2
                         id="countries-title"
@@ -183,9 +176,6 @@ export default function HomePage(): JSX.Element {
                         Países destacados
                     </h2>
 
-
-
-                    {/* Estados de carga, error y resultados. */}
                     {state.status === "loading" ? (
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 xl:grid-cols-4">
                             {content}
@@ -193,12 +183,9 @@ export default function HomePage(): JSX.Element {
                     ) : (
                         content
                     )}
-
-
                 </section>
             </main>
 
-            {/* Destino del enlace Acerca de. */}
             <SiteFooter />
         </div>
     );
