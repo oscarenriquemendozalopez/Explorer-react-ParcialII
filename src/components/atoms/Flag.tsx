@@ -1,9 +1,11 @@
-import type { ReactElement, SyntheticEvent } from "react";
+import type { JSX, SyntheticEvent } from "react";
 
 interface FlagProps {
   src: string;
   alt: string;
-  isInitiallyVisible: boolean;
+  fit?: "cover" | "contain";
+  className?: string;
+  loading?: "eager" | "lazy";
 }
 
 function handleFlagError(event: SyntheticEvent<HTMLImageElement>): void {
@@ -20,19 +22,23 @@ function handleFlagError(event: SyntheticEvent<HTMLImageElement>): void {
 export function Flag({
   src,
   alt,
-  isInitiallyVisible,
-}: FlagProps): ReactElement {
+  fit = "cover",
+  className = "",
+  loading = "lazy",
+}: FlagProps): JSX.Element {
   const flagUrl = src || `${import.meta.env.BASE_URL}placeholder.webp`;
+  const fitClassName =
+    fit === "contain"
+      ? "aspect-3/2 w-full shrink-0 object-contain"
+      : "aspect-3/2 w-full shrink-0 object-cover";
 
   return (
-    <div className="aspect-[8/5] w-full overflow-hidden">
-      <img
-        src={flagUrl}
-        alt={alt}
-        className="block h-full w-full object-contain"
-        loading={isInitiallyVisible ? "eager" : "lazy"}
-        onError={handleFlagError}
-      />
-    </div>
+    <img
+      className={`${fitClassName} ${className}`.trim()}
+      src={flagUrl}
+      alt={alt}
+      loading={loading}
+      onError={handleFlagError}
+    />
   );
 }
