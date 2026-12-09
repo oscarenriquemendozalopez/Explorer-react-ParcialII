@@ -1,4 +1,3 @@
-// CountryGrid.tsx — transforma el arreglo recibido en tarjetas.
 import type { JSX } from "react";
 import type { Country } from "../../types/country";
 import { CountryCard } from "../molecules/CountryCard";

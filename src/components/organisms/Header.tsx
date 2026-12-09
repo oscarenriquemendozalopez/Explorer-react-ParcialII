@@ -1,4 +1,3 @@
-// Header.tsx — organiza el título y el contenido de presentación.
 import type { JSX, ReactNode } from "react";
 
 interface HeaderProps {
