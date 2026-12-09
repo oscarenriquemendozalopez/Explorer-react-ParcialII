@@ -1,5 +1,5 @@
 # React + TypeScript + Vite
-#El repositorio original
+## El repositorio original
 Se me molesto mi archivos o la carpeta completa y tuve que rehacer todos de nuevo.
 link:https://github.com/oscarenriquemendozalopez/explorer-react
 
